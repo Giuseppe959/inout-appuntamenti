@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#03060a">
+  <title>InOut Appuntamenti</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icona-192.png">
+  <link rel="apple-touch-icon" href="icona-192.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="Appuntamenti">
+  <link rel="stylesheet" href="app.css?v=1.0-202612181040">
+  <link rel="stylesheet" href="telefono.css?v=1.0-202612181040">
+</head>
+<body>
+  <div id="app"><div class="tel-attesa"><div class="spinner"></div></div></div>
+  <div id="notifiche"></div>
+  <!-- file presi cosi' come sono dal programma per PC (versione Supabase): vedi aggiorna_dal_pc.sh -->
+  <script src="util.js?v=1.0-202612181040"></script>
+  <script src="ui.js?v=1.0-202612181040"></script>
+  <script src="errori.js?v=1.0-202612181040"></script>
+  <script src="appuntamenti.js?v=1.0-202612181040"></script>
+  <!-- solo telefono -->
+  <script src="config.js?v=1.0-202612181040"></script>
+  <script src="supabase_web.js?v=1.0-202612181040"></script>
+  <script src="telefono.js?v=1.0-202612181040"></script>
+  <script>if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");</script>
+</body>
+</html>

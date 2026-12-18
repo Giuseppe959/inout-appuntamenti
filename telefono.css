@@ -1,0 +1,120 @@
+/* Adattamenti per il telefono della pagina Appuntamenti (lo stile di base e' quello del programma per PC) */
+html, body { height: auto; min-height: 100%; }
+body { overflow: auto; font-size: 15px; -webkit-tap-highlight-color: transparent; overscroll-behavior-y: none; }
+#app { display: block; height: auto; min-height: 100vh; }
+.tel-attesa { min-height: 100vh; display: grid; place-items: center; }
+
+/* ---------------------------------------------------------------- barra in alto */
+.tel-barra { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 10px; padding: 10px 14px;
+  padding-top: max(10px, env(safe-area-inset-top)); background: rgba(3, 6, 10, .94); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+.tel-barra .logo { transform: scale(.78); transform-origin: left center; }
+.tel-utente { color: var(--muted); font-size: 12.5px; max-width: 46vw; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tel-main .pagina { padding: 14px 12px 90px; }
+.testata { margin-bottom: 14px; align-items: center; flex-wrap: nowrap; }
+.testata h1 { font-size: 23px; }
+.testata .azioni { margin-left: auto; }
+.testata .azioni .btn { padding: 9px 12px; font-size: 14px; white-space: nowrap; }
+.testata h1 { font-size: 22px; }
+
+/* ---------------------------------------------------------------- accesso */
+.tel-accesso { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; padding: 28px 22px;
+  background: radial-gradient(500px 400px at 10% 0%, rgba(14,165,233,.22), transparent 60%), radial-gradient(500px 400px at 100% 100%, rgba(29,78,216,.2), transparent 60%), #03060a; }
+.tel-marca { margin-bottom: 30px; }
+.tel-marca p { color: var(--az3); font-size: 15px; letter-spacing: 2px; text-transform: uppercase; margin: 10px 0 0; font-weight: 700; }
+.tel-accesso h2 { font-size: 24px; margin: 0 0 6px; }
+.tel-accesso .btn.grande { width: 100%; justify-content: center; }
+.tel-nota { font-size: 12.5px; margin-top: 18px; line-height: 1.5; }
+
+/* ---------------------------------------------------------------- avvisi */
+.app-sovrap-barra, .app-chiudere-barra { flex-wrap: wrap; }
+.app-sovrap-barra .btn, .app-chiudere-barra .btn { margin-left: auto; }
+
+/* ---------------------------------------------------------------- calendario: compatto, con le barrette colorate */
+.cal-wrap { grid-template-columns: 1fr; gap: 12px; }
+.card.cal, .card.cal-giorno { padding: 12px; }
+.cal .flex.mb14 { flex-wrap: wrap; gap: 6px; }
+.cal .flex.mb14 h3 { min-width: 0 !important; flex: 1; font-size: 17px; }
+.cal .flex.mb14 .fioco { order: 5; width: 100%; text-align: center; }
+.cal .flex.mb14 .spazio { display: none; }
+.cal-griglia { gap: 3px; }
+.cal-int { font-size: 10px; letter-spacing: .3px; }
+.cal-cella { min-height: 50px; padding: 3px; border-radius: 8px; }
+.cal-num { width: 22px; height: 22px; font-size: 12px; margin: 0 auto 2px; }
+.cal-app { font-size: 0; height: 5px; padding: 0; margin: 0 0 2px; border-radius: 3px; border: 0; background: var(--c); }
+.cal-app .segno-conf, .cal-app b { display: none; }
+.cal-app.conflitto { background: var(--err); }
+.cal-altri { font-size: 9.5px; padding: 0; text-align: center; }
+.cal-legenda { gap: 4px 10px; font-size: 11px; }
+.cal-giorno { position: static; }
+.cal-giorno h3 { font-size: 16px; }
+.cal-giorno p.muto .fioco, .cal-giorno p.muto br { display: none; }   /* il doppio clic sul telefono non serve: c'e' il tasto Nuovo */
+.app-riga.compatta { gap: 10px; }
+.app-info { flex-wrap: wrap; }
+
+/* ---------------------------------------------------------------- filtri */
+.barra-filtri { gap: 8px; }
+.barra-filtri .cerca { min-width: 100%; max-width: none; }
+.barra-filtri .filtro-app { flex: 1 1 45%; min-width: 0; }
+.barra-filtri #azzeraApp { flex: 1 1 100%; justify-content: center; }
+
+/* ---------------------------------------------------------------- tabella -> schede una sotto l'altra */
+.tab-wrap { overflow: visible; border: 0; background: none; }
+.tab-app, .tab-app tbody { display: block; width: 100%; }
+.tab-app colgroup, .tab-app thead { display: none; }
+.tab-app tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "data stato" "cli tipo" "mot mot" "note note" "prev az";
+  gap: 4px 10px; padding: 11px 12px; margin-bottom: 10px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); }
+.tab-app tr.riga-oggi { border-color: var(--az); }
+.tab-app tr.riga-conflitto { border-color: rgba(248,113,113,.6); }
+.tab-app td { display: block; padding: 0; border: 0; max-width: none !important; min-width: 0; white-space: normal !important; }
+.tab-app td:nth-child(1) { grid-area: data; }
+.tab-app td:nth-child(1) .sotto { display: inline; margin-left: 6px; }
+.tab-app td:nth-child(2) { grid-area: tipo; justify-self: end; }
+.tab-app td:nth-child(3) { grid-area: cli; }
+.tab-app td:nth-child(4) { grid-area: mot; }
+.tab-app td:nth-child(5) { grid-area: note; color: var(--muted); font-size: 13px; }
+.tab-app td:nth-child(5) .fioco { display: none; }
+.tab-app td:nth-child(6) { grid-area: prev; align-self: center; }
+.tab-app td:nth-child(7) { grid-area: stato; justify-self: end; }
+.tab-app td:nth-child(8) { grid-area: az; justify-self: end; }
+.tab-app .td-motivo .sotto { white-space: normal; }
+.tab-app .tipo-pill { font-size: 11.5px; }
+.tab-app .note-testo { -webkit-line-clamp: 3; }
+.tab-app td.az .icona-btn { width: 38px; height: 38px; }
+
+/* ---------------------------------------------------------------- finestre a tutto schermo */
+.velo { padding: 0; place-items: stretch; }
+.modale, .modale.media, .modale.stretta, .modale.larga { width: 100%; max-height: 100vh; max-height: 100dvh; height: 100vh; height: 100dvh; border-radius: 0; border: 0; }
+.modale.stretta { height: auto; align-self: end; border-radius: 18px 18px 0 0; }
+.modale .mt { padding: 14px 16px 10px; padding-top: max(14px, env(safe-area-inset-top)); }
+.modale .mc { padding: 14px 16px; flex: 1 1 auto; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+.modale .mp { padding: 10px 16px; padding-bottom: max(12px, env(safe-area-inset-bottom)); flex-wrap: wrap; }
+.modale .mp .sx { display: none; }
+.modale .mp { flex: none; }
+.modale .mp .btn { flex: 1; justify-content: center; }
+.modale .mp .btn.rosso { flex: 0 0 auto; margin-right: 0 !important; }
+.scheda-app .sa-riga3 { grid-template-columns: 1fr 1fr; gap: 10px; }
+.scheda-app .sa-riga3 .campo:first-child { grid-column: 1 / -1; }
+.scheda-app .sa-riga2, .scheda-app .sa-libero { grid-template-columns: 1fr; }
+.scheda-app .sa-stato { grid-template-columns: 1fr; }
+.scheda-app .flex { flex-wrap: wrap; }
+.scheda-app #aLuogo { flex: 1 1 100%; }
+.scheda-app #aLuogoShow, .scheda-app #aLuogoCli, .scheda-app #aNuovoCli { flex: 1; justify-content: center; }
+.scheda-app #aCliente { flex: 1 1 100%; }
+.riga-campi { grid-template-columns: 1fr !important; }
+.in { font-size: 16px; min-height: 44px; }        /* evita lo zoom automatico durante la scrittura */
+textarea.in { min-height: 0; }
+.seg { display: flex; }
+.seg button { flex: 1; }
+
+/* ---------------------------------------------------------------- avvisi in basso a tutta larghezza */
+#notifiche { left: 10px; right: 10px; bottom: max(12px, env(safe-area-inset-bottom)); align-items: stretch; }
+.notifica { min-width: 0; max-width: none; }
+.suggerimento { display: none; }
+
+/* lo stile del PC da' alla tabella una larghezza minima e, su schermi stretti, nasconde tipo e preventivo: qui no */
+.tab-app { min-width: 0 !important; table-layout: auto; }
+.tab-app td.az { position: static; background: none !important; }
+.tab-app .tipo-testo { display: inline !important; }
+.tab-app .col-prev { font-size: 13px !important; padding: 0 !important; overflow: visible !important; }
+.tab-app .col-prev * { display: inline !important; }
+.tab-app td .sotto { white-space: normal; }
