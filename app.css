@@ -588,3 +588,9 @@ input.in.manca-campo, select.in.manca-campo { border-color: var(--warn); box-sha
 .st-nonusati div { display: flex; justify-content: space-between; gap: 10px; padding: 6px 8px; border-bottom: 1px solid var(--line); font-size: 13px; }
 .st-nonusati div span:first-child { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .st-nonusati div span:last-child { font-size: 12px; white-space: nowrap; }
+
+/* ambiente dei dati (dalla 3.1) */
+.amb { display: inline-block; font-size: 10.5px; font-weight: 700; letter-spacing: .5px; text-transform: uppercase; padding: 1px 7px; border-radius: 999px; border: 1px solid; vertical-align: middle; }
+.amb.test { color: var(--warn); background: var(--warn-soft); border-color: rgba(251,191,36,.35); }
+.amb.prod { color: var(--ok); background: var(--ok-soft); border-color: rgba(52,211,153,.35); }
+h3 .amb { margin-left: 8px; }
